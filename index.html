@@ -17,15 +17,32 @@
   <!-- Ativa os estados iniciais da animação antes do primeiro paint
        (main.js desfaz isso se o GSAP não carregar). -->
   <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')</script>
+  <!-- Entrada animada (intro.js): só na 1ª visita e sem "reduzir movimento".
+       A trava de 10 s só age se intro.js não carregar. -->
+  <script>
+    (function () {
+      var d = document.documentElement, seen = false;
+      try { seen = !!localStorage.getItem('nogueira:intro'); } catch (e) {}
+      if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      d.classList.add('intro-on');
+      setTimeout(function () { if (!window.introDone) d.classList.remove('intro-on'); }, 10000);
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css" />
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="castor3d.js" defer></script>
+  <script src="intro.js" defer></script>
   <script src="main.js" defer></script>
 </head>
 <body>
+  <!-- Entrada animada: Luis pula, agarra o puxador e desce a tela revelando o site -->
+  <div class="intro" aria-label="Abertura animada">
+    <canvas aria-hidden="true"></canvas>
+    <button class="intro__skip" type="button">Pular <span aria-hidden="true">→</span></button>
+  </div>
   <div class="progress" aria-hidden="true"><span></span></div>
 
   <header class="nav">
