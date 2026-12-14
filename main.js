@@ -273,6 +273,13 @@
     window.lenis = lenis; // útil para depurar no console
   }
 
+  // Entrada animada (intro.js): a abertura do site começa quando a tela começa a descer
+  const introDone = window.introDone || Promise.resolve();
+  if (lenis && root.classList.contains('intro-on')) {
+    lenis.stop();
+    introDone.then(() => lenis.start());
+  }
+
   $$('a[href^="#"]').forEach((a) => {
     a.addEventListener('click', (e) => {
       const id = a.getAttribute('href');
@@ -342,7 +349,7 @@
     ScrollTrigger.addEventListener('refreshInit', setOrigin);
 
     gsap.set('.shard', { scale: 0, rotate: -90 });
-    gsap.to('.shard', { scale: 1, rotate: 0, duration: 1.4, ease: 'expo.out', stagger: 0.1, delay: 0.5 });
+    introDone.then(() => gsap.to('.shard', { scale: 1, rotate: 0, duration: 1.4, ease: 'expo.out', stagger: 0.1, delay: 0.3 }));
 
     // expo.in "normalizado": vale exatamente 0 no início. O expo.in do GSAP salta para ~0.001
     // logo após 0, e como o pin começa em -0.001 o título carregava com escala 1.07 em vez de 1.
@@ -494,7 +501,7 @@
 
     /* ===== Títulos em tiles ===== */
     $$('[data-tiles]').forEach((el) => {
-      if (el.dataset.tiles === 'load') { playTiles(el, 0.2); return; }
+      if (el.dataset.tiles === 'load') { introDone.then(() => playTiles(el, 0.2)); return; }
       ScrollTrigger.create({ trigger: el, start: 'top 82%', once: true, onEnter: () => playTiles(el) });
     });
 
