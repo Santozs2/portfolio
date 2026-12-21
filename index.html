@@ -24,6 +24,7 @@
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="castor3d.js" defer></script>
   <script src="main.js" defer></script>
+  <script src="personagem.js" defer></script>
 </head>
 <body>
   <div class="progress" aria-hidden="true"><span></span></div>
@@ -45,6 +46,25 @@
       <a href="#contato" class="btn btn--dark btn--sm">Vamos conversar</a>
     </div>
   </header>
+
+  <!-- Personagem interativo (personagem.js): no início fica grande ao lado do título;
+       ao rolar, encolhe e vira um avatar flutuante que acompanha a página.
+       Respira, pisca e olha para o ponteiro. Camadas recortadas do retrato 3D. -->
+  <div class="nog" aria-hidden="true">
+    <div class="nog__frame">
+      <span class="nog__ring"></span>
+      <div class="nog__rig">
+        <img class="nog__corpo" src="assets/personagem/corpo.webp" alt="" />
+        <div class="nog__cabeca">
+          <img class="nog__cabeca-img" src="assets/personagem/cabeca.webp" alt="" />
+          <span class="nog__olho nog__olho--esq"><span class="nog__iris"></span></span>
+          <span class="nog__olho nog__olho--dir"><span class="nog__iris"></span></span>
+          <img class="nog__palpebra nog__palpebra--esq" src="assets/personagem/palpebra-esq.webp" alt="" />
+          <img class="nog__palpebra nog__palpebra--dir" src="assets/personagem/palpebra-dir.webp" alt="" />
+        </div>
+      </div>
+    </div>
+  </div>
 
   <main>
     <!-- =====================================================

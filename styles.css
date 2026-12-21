@@ -1447,3 +1447,97 @@ figure {
     width: 64px;
   }
 }
+
+/* =========================================================
+   Personagem interativo (personagem.js)
+   Um "rig" 2.5D em camadas recortadas do retrato 3D:
+   corpo, cabeça, olhos (íris desenhadas, recortadas pelo
+   formato real de cada olho) e pálpebras para piscar.
+   A posição e o tamanho do .nog__frame são calculados no JS:
+   grande no início da página → avatar flutuante ao rolar.
+   ========================================================= */
+.nog {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 40;                         /* abaixo do menu (50) */
+  pointer-events: none;
+}
+.nog__frame {
+  position: absolute;
+  left: 0; top: 0;
+  transform-origin: 0 0;
+  will-change: transform, clip-path;
+  background: rgb(11 59 50 / var(--bga, 0));
+}
+.nog.is-docked .nog__frame { pointer-events: auto; cursor: pointer; }
+.nog__ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 3px solid var(--lime);
+  opacity: var(--ring, 0);
+  pointer-events: none;
+  z-index: 2;
+}
+.nog__rig { position: absolute; inset: 0; }
+.nog__rig img { position: absolute; display: block; user-select: none; -webkit-user-drag: none; }
+
+.nog__corpo { left: 1.247%; top: 49.911%; width: 98.664%; height: 50.089%; transform-origin: 50% 100%; }
+.nog__cabeca { position: absolute; inset: 0; transform-origin: 49.98% 66.31%; }
+.nog__cabeca-img { left: 21.024%; top: 9.626%; width: 59.465%; height: 59.18%; }
+
+/* olhos: a máscara é o formato da abertura do olho; a íris anda por dentro dela */
+.nog__olho {
+  position: absolute;
+  overflow: hidden;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
+.nog__olho--esq {
+  left: 37.06%; top: 37.291%; width: 9.577%; height: 4.367%;
+  -webkit-mask-image: url(assets/personagem/olho-mascara-esq.png); mask-image: url(assets/personagem/olho-mascara-esq.png);
+  --iris: 47.9%; --cx: 52%; --cy: 40%;
+}
+.nog__olho--dir {
+  left: 56.837%; top: 38.075%; width: 10.022%; height: 4.545%;
+  -webkit-mask-image: url(assets/personagem/olho-mascara-dir.png); mask-image: url(assets/personagem/olho-mascara-dir.png);
+  --iris: 45.5%; --cx: 48%; --cy: 38%;
+}
+.nog__iris {
+  position: absolute;
+  left: var(--cx); top: var(--cy);
+  width: var(--iris); aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) translate(var(--ix, 0px), var(--iy, 0px));
+  background: radial-gradient(circle at 50% 62%, #3d2219 0%, #24130e 52%, #110907 100%);
+  box-shadow: inset 0 -2px 4px rgb(255 255 255 / 0.06);
+}
+.nog__iris::after {                     /* brilho do olho */
+  content: "";
+  position: absolute;
+  left: 22%; top: 16%;
+  width: 26%; height: 22%;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.85);
+  filter: blur(0.4px);
+}
+.nog__palpebra { transform-origin: 50% 0; transform: scaleY(var(--lid, 0)); }
+.nog__palpebra--esq { left: 36.793%; top: 37.077%; width: 10.134%; height: 4.813%; }
+.nog__palpebra--dir { left: 56.57%; top: 37.861%; width: 10.579%; height: 4.991%; }
+
+/* Início em duas colunas nas telas largas: texto à esquerda, personagem à direita */
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  .hero__stage {
+    justify-items: start;
+    text-align: left;
+    padding-left: max(var(--gutter), 6vw);
+    padding-right: 44vw;
+  }
+  .hero__title { font-size: clamp(28px, min(50vw / 15.5, 10vh), 92px); }
+  .hero__cta { justify-content: flex-start; }
+  .shard--a { right: 46%; top: 9%; }
+}
+/* Telas estreitas: o personagem fica embaixo, o texto sobe */
+@media not all and (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  .hero__stage { padding-bottom: calc(38svh + 24px); }
+  .hero__hint { display: none; }
+}
