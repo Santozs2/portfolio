@@ -1459,17 +1459,22 @@ figure {
 .nog {
   position: fixed;
   inset: 0 auto auto 0;
-  z-index: 40;                         /* abaixo do menu (50) */
-  pointer-events: none;
+  z-index: 55;                         /* acima do menu: pousa no botão do castor */
+  pointer-events: none;                /* o clique passa para o botão do menu */
 }
 .nog__frame {
   position: absolute;
   left: 0; top: 0;
-  transform-origin: 0 0;
   will-change: transform, clip-path;
   background: rgb(11 59 50 / var(--bga, 0));
 }
-.nog.is-docked .nog__frame { pointer-events: auto; cursor: pointer; }
+/* o castor cede o lugar quando o personagem pousa no botão do menu.
+   Usa as propriedades individuais (scale/opacity) para não brigar com o transform
+   que o main.js aplica no castor quando ele olha para o mouse. */
+.nav__brand > img,
+.nav__brand > canvas { transition: opacity 260ms ease, scale 420ms var(--ease); }
+.nav__brand.nog-on > img,
+.nav__brand.nog-on > canvas { opacity: 0; scale: 0.3; }
 .nog__ring {
   position: absolute;
   border-radius: 50%;
