@@ -1247,21 +1247,6 @@ figure {
   transition-delay: 0s;
 }
 
-@media (prefers-reduced-motion: reduce) {
-
-  .hero__hint span,
-  .phase--live time::before {
-    animation: none;
-  }
-
-  .nav,
-  .nav__brand,
-  .nav__menu {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-  }
-}
-
 /* =========================================================
    Galeria — telas de cada projeto (dialog em tela cheia)
    ========================================================= */

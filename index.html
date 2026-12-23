@@ -16,7 +16,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
   <!-- Ativa os estados iniciais da animação antes do primeiro paint
        (main.js desfaz isso se o GSAP não carregar). -->
-  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')</script>
+  <!-- As animações rodam sempre, mesmo com "efeitos de animação" desligados no sistema (prefers-reduced-motion). -->
+  <script>document.documentElement.classList.add('motion')</script>
   <link rel="stylesheet" href="styles.css" />
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
