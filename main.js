@@ -91,10 +91,9 @@
   const beaver = $('img', brand);
   const canvas3d = $('canvas', brand);
   let beaver3d = null;
-  const canLook = matchMedia('(hover: hover) and (pointer: fine)').matches
-    && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canLook = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const MAX_YAW = 0.75, MAX_PITCH = 0.5; // radianos (≈ 43° e 29°) no modelo 3D
-  // sem mouse (toque) ou com movimento reduzido: pose fixa levemente de lado, para mostrar o volume
+  // sem mouse (toque): pose fixa levemente de lado, para mostrar o volume
   const REST = canLook ? { x: 0, y: 0 } : { x: -0.35, y: 0.15 };
   const look = { ...REST }, aim = { ...REST };
 
@@ -253,9 +252,10 @@
     el.innerHTML = words.map((w) => `<span class="sw">${w}</span>`).join(' ');
   });
 
-  /* ---------- sem GSAP (CDN fora) ou movimento reduzido: tudo estático ---------- */
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!window.gsap || !window.ScrollTrigger || reduce) {
+  /* ---------- sem GSAP (CDN fora): tudo estático ----------
+     As animações não dependem de prefers-reduced-motion: rodam mesmo com os efeitos
+     de animação do sistema desligados. */
+  if (!window.gsap || !window.ScrollTrigger) {
     root.classList.remove('motion');
     $$('[data-count]').forEach((el) => (el.textContent = el.dataset.count + (el.dataset.suffix || '')));
     return;
